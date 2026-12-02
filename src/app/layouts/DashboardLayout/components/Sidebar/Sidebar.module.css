@@ -1,13 +1,16 @@
 .sidebar {
   position: sticky;
   top: 0;
+  align-self: flex-start;
   display: flex;
   flex: 0 0 var(--sidebar-width);
   flex-direction: column;
   width: var(--sidebar-width);
+  height: 100vh;
   height: 100dvh;
-  min-height: 560px;
-  padding: 20px 14px 12px;
+  min-height: 0;
+  max-height: 100dvh;
+  padding: var(--space-5) var(--space-3) var(--space-3);
   overflow: hidden;
   color: var(--color-text-secondary);
   background: var(--color-sidebar);
@@ -22,11 +25,11 @@
 
 .main {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
-  gap: 22px;
-  margin-top: 28px;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -38,8 +41,8 @@
     flex-basis: 76px;
     width: 76px;
     align-items: center;
-    padding-right: 10px;
-    padding-left: 10px;
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
   }
 
   .main {
