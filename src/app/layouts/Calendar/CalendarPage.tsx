@@ -8,6 +8,7 @@ import type {
   CalendarViewMode,
 } from "./types";
 import { mockBookings, mockEmployees } from "./data/mockCalendarData";
+import CalendarOverview from "./components/CalendarOverview/CalendarOverview";
 import CalendarToolbar from "./components/CalendarToolbar/CalendarToolbar";
 import DayView from "./components/DayView/DayView";
 import WeekView from "./components/WeekView/WeekView";
@@ -19,10 +20,11 @@ import {
   addMinutesToTime,
   isBookingTimeAvailable,
 } from "./utils/bookingAvailability";
+import { toDateKey } from "./utils/calendarDate";
 import styles from "./CalendarPage.module.css";
 
 type CalendarModalState =
-  | { type: "create"; slot: CalendarSlotSelection }
+  | { type: "create"; slot: CalendarSlotSelection | null; initialDate: string }
   | { type: "edit"; booking: CalendarBooking }
   | null;
 
@@ -62,7 +64,11 @@ const CalendarPage = ({
   };
 
   const handleSlotClick = (slot: CalendarSlotSelection) => {
-    setModal({ type: "create", slot });
+    setModal({ type: "create", slot, initialDate: slot.date });
+  };
+
+  const handleNewBooking = () => {
+    setModal({ type: "create", slot: null, initialDate: toDateKey(date) });
   };
 
   const handleBookingClick = (booking: CalendarBooking) => {
@@ -119,53 +125,63 @@ const CalendarPage = ({
   const handleCloseModal = useCallback(() => setModal(null), []);
 
   return (
-    <section
-      className={styles.calendar}
-      aria-label={t("calendar.title", { defaultValue: "Calendar" })}
-    >
-      <CalendarToolbar
+    <div className={styles.page}>
+      <CalendarOverview
         date={date}
-        viewMode={viewMode}
+        bookings={calendarBookings}
         employees={employees}
-        selectedEmployeeIds={selectedEmployeeIds}
-        onDateChange={setDate}
-        onToday={() => setDate(new Date())}
-        onViewModeChange={setViewMode}
-        onToggleEmployee={handleToggleEmployee}
-        onSelectAllEmployees={handleSelectAllEmployees}
+        onCreateBooking={handleNewBooking}
       />
 
-      {viewMode === "day" ? (
-        <DayView
+      <section
+        className={styles.calendar}
+        aria-label={t("calendar.title", { defaultValue: "Calendar" })}
+      >
+        <CalendarToolbar
           date={date}
-          employees={visibleEmployees}
-          bookings={visibleBookings}
-          onSlotClick={handleSlotClick}
-          onBookingClick={handleBookingClick}
+          viewMode={viewMode}
+          employees={employees}
+          selectedEmployeeIds={selectedEmployeeIds}
+          onDateChange={setDate}
+          onToday={() => setDate(new Date())}
+          onViewModeChange={setViewMode}
+          onToggleEmployee={handleToggleEmployee}
+          onSelectAllEmployees={handleSelectAllEmployees}
         />
-      ) : (
-        <WeekView
-          date={date}
-          bookings={visibleBookings}
-          onSlotClick={handleSlotClick}
-          onBookingClick={handleBookingClick}
-        />
-      )}
 
-      <footer className={styles.footer}>
-        <span>
-          {t("calendar.emptySlotHint", {
-            defaultValue: "Click an empty time slot to create a booking",
-          })}
-        </span>
-        <span>
-          {t("calendar.timezone", { defaultValue: "Europe/Amsterdam" })}
-        </span>
-      </footer>
+        {viewMode === "day" ? (
+          <DayView
+            date={date}
+            employees={visibleEmployees}
+            bookings={visibleBookings}
+            onSlotClick={handleSlotClick}
+            onBookingClick={handleBookingClick}
+          />
+        ) : (
+          <WeekView
+            date={date}
+            bookings={visibleBookings}
+            onSlotClick={handleSlotClick}
+            onBookingClick={handleBookingClick}
+          />
+        )}
+
+        <footer className={styles.footer}>
+          <span>
+            {t("calendar.emptySlotHint", {
+              defaultValue: "Click an empty time slot to create a booking",
+            })}
+          </span>
+          <span>
+            {t("calendar.timezone", { defaultValue: "Europe/Amsterdam" })}
+          </span>
+        </footer>
+      </section>
 
       {modal?.type === "create" && (
         <CreateBookingModal
           initialSlot={modal.slot}
+          initialDate={modal.initialDate}
           onClose={handleCloseModal}
           employees={employees}
           bookings={calendarBookings}
@@ -180,7 +196,7 @@ const CalendarPage = ({
           onClose={handleCloseModal}
         />
       )}
-    </section>
+    </div>
   );
 };
 

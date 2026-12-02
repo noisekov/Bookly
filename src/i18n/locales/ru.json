@@ -45,7 +45,26 @@
     "noTeamMembers": "Не выбраны сотрудники",
     "createAtTime": "Создать запись на {{time}}",
     "emptySlotHint": "Нажмите на свободное время, чтобы создать запись",
-    "timezone": "Europe/Amsterdam"
+    "timezone": "Europe/Amsterdam",
+    "overview": {
+      "eyebrow": "ВАШ БИЗНЕС ПОД КОНТРОЛЕМ",
+      "subtitle": "Меньше рутины. Больше времени для ваших клиентов.",
+      "bookingPage": "Страница записи",
+      "newBooking": "Новая запись",
+      "stats": {
+        "bookings": "Записи сегодня",
+        "bookingsDescription": "Все записи на выбранную дату",
+        "revenue": "Ожидаемая выручка",
+        "revenueDescription": "По текущим записям на выбранную дату",
+        "clients": "Новые клиенты",
+        "clientsDescription": "Уникальные клиенты за день",
+        "occupancy": "Загрузка команды",
+        "occupancyDescription_one": "Сегодня работает {{count}} сотрудник",
+        "occupancyDescription_few": "Сегодня работают {{count}} сотрудника",
+        "occupancyDescription_many": "Сегодня работают {{count}} сотрудников",
+        "occupancyDescription_other": "Сегодня работают {{count}} сотрудника"
+      }
+    }
   },
   "bookingWizard": {
     "onlineBooking": "ОНЛАЙН-ЗАПИСЬ",

@@ -45,7 +45,24 @@
     "noTeamMembers": "No team members selected",
     "createAtTime": "Create booking at {{time}}",
     "emptySlotHint": "Click an empty time slot to create a booking",
-    "timezone": "Europe/Amsterdam"
+    "timezone": "Europe/Amsterdam",
+    "overview": {
+      "eyebrow": "YOUR BUSINESS UNDER CONTROL",
+      "subtitle": "Less busywork. More time for your clients.",
+      "bookingPage": "Booking page",
+      "newBooking": "New booking",
+      "stats": {
+        "bookings": "Bookings today",
+        "bookingsDescription": "All bookings for the selected date",
+        "revenue": "Expected revenue",
+        "revenueDescription": "Based on current bookings for the selected date",
+        "clients": "New clients",
+        "clientsDescription": "Unique clients for the day",
+        "occupancy": "Team occupancy",
+        "occupancyDescription_one": "{{count}} team member working today",
+        "occupancyDescription_other": "{{count}} team members working today"
+      }
+    }
   },
   "bookingWizard": {
     "onlineBooking": "ONLINE BOOKING",

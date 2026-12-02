@@ -1,0 +1,168 @@
+.card {
+  container-type: inline-size;
+  display: flex;
+  min-width: 0;
+  min-height: 145px;
+  flex-direction: column;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.cardHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: var(--radius-md);
+}
+
+.icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bookings {
+  color: var(--booking-violet-text);
+  background: var(--booking-violet-bg);
+}
+
+.revenue {
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.clients {
+  color: var(--booking-orange-text);
+  background: var(--booking-orange-bg);
+}
+
+.occupancy {
+  color: var(--booking-blue-text);
+  background: var(--booking-blue-bg);
+}
+
+.valueRow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.value {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress {
+  display: block;
+  width: auto;
+  min-width: 28px;
+  max-width: 76px;
+  height: 7px;
+  flex: 1 1 48px;
+  overflow: hidden;
+  background: var(--color-surface-hover);
+  border-radius: var(--radius-pill);
+}
+
+.progressValue {
+  display: block;
+  height: 100%;
+  background: var(--color-brand);
+  border-radius: inherit;
+  transition: width var(--transition-base);
+}
+
+.description {
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1.65;
+}
+
+@container (max-width: 220px) {
+  .card {
+    min-height: 172px;
+    padding: var(--space-3);
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .label {
+    font-size: var(--font-size-xs);
+  }
+
+  .value {
+    font-size: 24px;
+  }
+
+  .progress {
+    max-width: 56px;
+  }
+
+  .description {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    min-height: 156px;
+    padding: var(--space-4);
+  }
+
+  .value {
+    font-size: 27px;
+  }
+}

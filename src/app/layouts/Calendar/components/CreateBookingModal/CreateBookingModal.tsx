@@ -35,6 +35,7 @@ export interface BookingRequestData {
 
 interface CreateBookingModalProps {
   initialSlot: CalendarSlotSelection | null;
+  initialDate?: string;
   onClose: () => void;
   employees: CalendarEmployee[];
   bookings: CalendarBooking[];
@@ -63,6 +64,7 @@ const getInitialSpecialistId = (
 
 const CreateBookingModal = ({
   initialSlot,
+  initialDate = getLocalDateKey(new Date()),
   onClose,
   employees,
   bookings,
@@ -79,7 +81,7 @@ const CreateBookingModal = ({
     getInitialSpecialistId(initialSlot, employees),
   );
   const [selectedDate, setSelectedDate] = useState(
-    initialSlot?.date ?? getLocalDateKey(new Date()),
+    initialSlot?.date ?? initialDate,
   );
   const [selectedTime, setSelectedTime] = useState<string | null>(
     initialSlot?.time ?? null,
