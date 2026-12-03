@@ -36,12 +36,13 @@ export interface BookingRequestData {
 interface CreateBookingModalProps {
   initialSlot: CalendarSlotSelection | null;
   initialDate?: string;
+  initialBooking?: CalendarBooking;
   onClose: () => void;
   employees: CalendarEmployee[];
   bookings: CalendarBooking[];
   services?: CalendarService[];
   businessName?: string;
-  onBookingComplete?: (booking: BookingRequestData) => void;
+  onBookingComplete?: (booking: BookingRequestData) => boolean | void;
 }
 
 const getInitialSpecialistId = (
@@ -65,6 +66,7 @@ const getInitialSpecialistId = (
 const CreateBookingModal = ({
   initialSlot,
   initialDate = getLocalDateKey(new Date()),
+  initialBooking,
   onClose,
   employees,
   bookings,
@@ -73,21 +75,27 @@ const CreateBookingModal = ({
   onBookingComplete,
 }: CreateBookingModalProps) => {
   const { t } = useTranslation();
-  const [activeStep, setActiveStep] = useState<BookingStep>(1);
-  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(
-    services[0]?.id ?? null,
-  );
+  const [activeStep, setActiveStep] = useState<BookingStep>(initialBooking ? 3 : 1);
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(() => {
+    if (!initialBooking) return services[0]?.id ?? null;
+
+    return services.find((service) => service.id === initialBooking.serviceId)?.id
+      ?? services.find((service) => t(service.nameKey) === initialBooking.serviceName)?.id
+      ?? services.find((service) => service.price === initialBooking.price)?.id
+      ?? services[0]?.id
+      ?? null;
+  });
   const [selectedSpecialistId, setSelectedSpecialistId] = useState(() =>
-    getInitialSpecialistId(initialSlot, employees),
+    initialBooking?.employeeId ?? getInitialSpecialistId(initialSlot, employees),
   );
   const [selectedDate, setSelectedDate] = useState(
-    initialSlot?.date ?? initialDate,
+    initialBooking?.date ?? initialSlot?.date ?? initialDate,
   );
   const [selectedTime, setSelectedTime] = useState<string | null>(
-    initialSlot?.time ?? null,
+    initialBooking?.startTime ?? initialSlot?.time ?? null,
   );
-  const [clientName, setClientName] = useState("");
-  const [clientPhone, setClientPhone] = useState("");
+  const [clientName, setClientName] = useState(initialBooking?.clientName ?? "");
+  const [clientPhone, setClientPhone] = useState(initialBooking?.clientPhone ?? "");
   const [isCompleted, setIsCompleted] = useState(false);
 
   useEffect(() => {
@@ -111,6 +119,9 @@ const CreateBookingModal = ({
   const selectedSpecialist = employees.find(
     (employee) => employee.id === selectedSpecialistId,
   ) ?? null;
+  const availabilityBookings = initialBooking
+    ? bookings.filter((booking) => booking.id !== initialBooking.id)
+    : bookings;
 
   const selectedTimeIsAvailable = Boolean(
     selectedTime
@@ -121,7 +132,7 @@ const CreateBookingModal = ({
       durationMinutes: selectedService.durationMinutes,
       specialistId: selectedSpecialistId,
       employees,
-      bookings,
+      bookings: availabilityBookings,
     }),
   );
 
@@ -160,7 +171,7 @@ const CreateBookingModal = ({
       return;
     }
 
-    onBookingComplete?.({
+    const result = onBookingComplete?.({
       name: clientName.trim(),
       phone: clientPhone.trim(),
       service: selectedService,
@@ -169,11 +180,12 @@ const CreateBookingModal = ({
       time: selectedTime,
     });
 
+    if (result === false) return;
     setIsCompleted(true);
   };
 
-  const handleDateChange = (date: string) => {
-    setSelectedDate(date);
+  const handleDateChange = (nextDate: string) => {
+    setSelectedDate(nextDate);
     setSelectedTime(null);
   };
 
@@ -265,7 +277,7 @@ const CreateBookingModal = ({
                   durationMinutes={selectedService.durationMinutes}
                   selectedSpecialistId={selectedSpecialistId}
                   employees={employees}
-                  bookings={bookings}
+                  bookings={availabilityBookings}
                   onDateChange={handleDateChange}
                   onTimeSelect={setSelectedTime}
                 />

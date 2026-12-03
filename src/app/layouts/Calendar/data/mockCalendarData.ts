@@ -28,6 +28,8 @@ export const mockEmployees: CalendarEmployee[] = [
 export const mockBookings: CalendarBooking[] = [
   {
     id: "booking-1",
+    serviceId: "women-haircut",
+    clientPhone: "+7 999 123-45-67",
     date: "2026-06-22",
     startTime: "09:00",
     endTime: "10:30",
@@ -40,6 +42,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-2",
+    serviceId: "manicure",
+    clientPhone: "+7 999 456-78-90",
     date: "2026-06-22",
     startTime: "09:30",
     endTime: "11:00",
@@ -52,6 +56,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-3",
+    serviceId: "men-haircut",
+    clientPhone: "+7 999 333-22-11",
     date: "2026-06-22",
     startTime: "10:00",
     endTime: "11:00",
@@ -64,6 +70,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-4",
+    serviceId: "hair-coloring",
+    clientPhone: "+7 999 444-55-66",
     date: "2026-06-22",
     startTime: "11:00",
     endTime: "13:00",
@@ -76,6 +84,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-5",
+    serviceId: "manicure",
+    clientPhone: "+7 999 555-66-77",
     date: "2026-06-22",
     startTime: "12:00",
     endTime: "13:00",
@@ -88,6 +98,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-6",
+    serviceId: "beard-trim",
+    clientPhone: "+7 999 666-77-88",
     date: "2026-06-22",
     startTime: "13:00",
     endTime: "14:00",
@@ -100,6 +112,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-7",
+    serviceId: "hair-styling",
+    clientPhone: "+7 999 777-88-99",
     date: "2026-06-22",
     startTime: "14:00",
     endTime: "15:00",
@@ -112,6 +126,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-8",
+    serviceId: "manicure",
+    clientPhone: "+7 999 888-99-00",
     date: "2026-06-22",
     startTime: "14:30",
     endTime: "15:30",
@@ -124,6 +140,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-9",
+    serviceId: "men-haircut",
+    clientPhone: "+7 999 111-22-33",
     date: "2026-06-22",
     startTime: "15:00",
     endTime: "16:00",
@@ -136,6 +154,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-10",
+    serviceId: "women-haircut",
+    clientPhone: "+7 999 222-33-44",
     date: "2026-06-22",
     startTime: "16:00",
     endTime: "17:00",
@@ -148,6 +168,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-11",
+    serviceId: "pedicure",
+    clientPhone: "+7 999 333-44-55",
     date: "2026-06-22",
     startTime: "16:30",
     endTime: "17:30",
@@ -160,6 +182,8 @@ export const mockBookings: CalendarBooking[] = [
   },
   {
     id: "booking-12",
+    serviceId: "men-haircut",
+    clientPhone: "+7 999 444-55-66",
     date: "2026-06-22",
     startTime: "17:00",
     endTime: "18:00",

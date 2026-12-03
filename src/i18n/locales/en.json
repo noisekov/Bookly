@@ -68,6 +68,12 @@
       "previousMonth": "Previous month",
       "nextMonth": "Next month",
       "selectDate": "Select {{date}}. Bookings: {{count}}"
+    },
+    "bookingDetails": {
+      "eyebrow": "BOOKING DETAILS",
+      "price": "Price",
+      "cancelBooking": "Cancel booking",
+      "reschedule": "Reschedule"
     }
   },
   "bookingWizard": {
@@ -87,7 +93,8 @@
       "menHaircut": "Men’s haircut",
       "hairColoring": "Hair coloring",
       "hairStyling": "Hair styling",
-      "beardTrim": "Beard trim"
+      "beardTrim": "Beard trim",
+      "pedicure": "Pedicure"
     },
     "minutesShort": "min",
     "currency": "₽",

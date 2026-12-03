@@ -70,6 +70,12 @@
       "previousMonth": "Предыдущий месяц",
       "nextMonth": "Следующий месяц",
       "selectDate": "Выбрать {{date}}. Записей: {{count}}"
+    },
+    "bookingDetails": {
+      "eyebrow": "ДЕТАЛИ ЗАПИСИ",
+      "price": "Стоимость",
+      "cancelBooking": "Отменить запись",
+      "reschedule": "Перенести"
     }
   },
   "bookingWizard": {
@@ -89,7 +95,8 @@
       "menHaircut": "Мужская стрижка",
       "hairColoring": "Окрашивание волос",
       "hairStyling": "Укладка волос",
-      "beardTrim": "Оформление бороды"
+      "beardTrim": "Оформление бороды",
+      "pedicure": "Педикюр"
     },
     "minutesShort": "мин",
     "currency": "₽",

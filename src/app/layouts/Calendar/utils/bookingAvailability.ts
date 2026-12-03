@@ -67,7 +67,10 @@ export const isBookingTimeAvailable = ({
 
   return availableEmployees.some((employee) => {
     const hasOverlap = bookings.some((booking) => {
-      if (booking.date !== date || booking.employeeId !== employee.id) {
+      if (
+        booking.date !== date
+        || booking.employeeId !== employee.id
+      ) {
         return false;
       }
 

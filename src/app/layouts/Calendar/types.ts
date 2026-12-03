@@ -18,6 +18,7 @@ export interface CalendarBooking {
   clientName: string;
   clientPhone?: string;
   serviceName: string;
+  serviceId?: string;
   employeeId: string;
   status: BookingStatus;
   color: BookingColor;

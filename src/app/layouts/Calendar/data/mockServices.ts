@@ -37,4 +37,10 @@ export const mockServices: CalendarService[] = [
     durationMinutes: 60,
     price: 1000,
   },
+  {
+    id: "pedicure",
+    nameKey: "bookingWizard.services.pedicure",
+    durationMinutes: 60,
+    price: 2900,
+  },
 ];
