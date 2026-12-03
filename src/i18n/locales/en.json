@@ -62,6 +62,12 @@
         "occupancyDescription_one": "{{count}} team member working today",
         "occupancyDescription_other": "{{count}} team members working today"
       }
+    },
+    "miniCalendar": {
+      "label": "Booking calendar",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "selectDate": "Select {{date}}. Bookings: {{count}}"
     }
   },
   "bookingWizard": {

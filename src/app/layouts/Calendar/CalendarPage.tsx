@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type {
@@ -9,6 +9,7 @@ import type {
 } from "./types";
 import { mockBookings, mockEmployees } from "./data/mockCalendarData";
 import CalendarOverview from "./components/CalendarOverview/CalendarOverview";
+import MiniCalendar from "./components/MiniCalendar/MiniCalendar";
 import CalendarToolbar from "./components/CalendarToolbar/CalendarToolbar";
 import DayView from "./components/DayView/DayView";
 import WeekView from "./components/WeekView/WeekView";
@@ -43,6 +44,16 @@ const CalendarPage = ({
     employees.map((employee) => employee.id),
   );
   const [modal, setModal] = useState<CalendarModalState>(null);
+
+  const bookingDates = useMemo(() => {
+    const dates = new Map<string, number>();
+
+    calendarBookings.forEach((booking) => {
+      dates.set(booking.date, (dates.get(booking.date) ?? 0) + 1);
+    });
+
+    return dates;
+  }, [calendarBookings]);
 
   const visibleEmployees = employees.filter((employee) =>
     selectedEmployeeIds.includes(employee.id),
@@ -133,50 +144,64 @@ const CalendarPage = ({
         onCreateBooking={handleNewBooking}
       />
 
-      <section
-        className={styles.calendar}
-        aria-label={t("calendar.title", { defaultValue: "Calendar" })}
-      >
-        <CalendarToolbar
-          date={date}
-          viewMode={viewMode}
-          employees={employees}
-          selectedEmployeeIds={selectedEmployeeIds}
-          onDateChange={setDate}
-          onToday={() => setDate(new Date())}
-          onViewModeChange={setViewMode}
-          onToggleEmployee={handleToggleEmployee}
-          onSelectAllEmployees={handleSelectAllEmployees}
-        />
-
-        {viewMode === "day" ? (
-          <DayView
+      <div className={styles.calendarLayout}>
+        <section
+          className={styles.calendar}
+          aria-label={t("calendar.title", { defaultValue: "Calendar" })}
+        >
+          <CalendarToolbar
             date={date}
-            employees={visibleEmployees}
-            bookings={visibleBookings}
-            onSlotClick={handleSlotClick}
-            onBookingClick={handleBookingClick}
+            viewMode={viewMode}
+            employees={employees}
+            selectedEmployeeIds={selectedEmployeeIds}
+            onDateChange={setDate}
+            onToday={() => setDate(new Date())}
+            onViewModeChange={setViewMode}
+            onToggleEmployee={handleToggleEmployee}
+            onSelectAllEmployees={handleSelectAllEmployees}
           />
-        ) : (
-          <WeekView
-            date={date}
-            bookings={visibleBookings}
-            onSlotClick={handleSlotClick}
-            onBookingClick={handleBookingClick}
-          />
-        )}
 
-        <footer className={styles.footer}>
-          <span>
-            {t("calendar.emptySlotHint", {
-              defaultValue: "Click an empty time slot to create a booking",
-            })}
-          </span>
-          <span>
-            {t("calendar.timezone", { defaultValue: "Europe/Amsterdam" })}
-          </span>
-        </footer>
-      </section>
+          {viewMode === "day" ? (
+            <DayView
+              date={date}
+              employees={visibleEmployees}
+              bookings={visibleBookings}
+              onSlotClick={handleSlotClick}
+              onBookingClick={handleBookingClick}
+            />
+          ) : (
+            <WeekView
+              date={date}
+              bookings={visibleBookings}
+              onSlotClick={handleSlotClick}
+              onBookingClick={handleBookingClick}
+            />
+          )}
+
+          <footer className={styles.footer}>
+            <span>
+              {t("calendar.emptySlotHint", {
+                defaultValue: "Click an empty time slot to create a booking",
+              })}
+            </span>
+            <span>
+              {t("calendar.timezone", { defaultValue: "Europe/Amsterdam" })}
+            </span>
+          </footer>
+        </section>
+
+        <aside
+          className={styles.widgetColumn}
+          aria-label={t("calendar.widgetsLabel", { defaultValue: "Calendar widgets" })}
+        >
+          <MiniCalendar
+            key={toDateKey(date)}
+            selectedDate={date}
+            bookingDates={bookingDates}
+            onDateSelect={setDate}
+          />
+        </aside>
+      </div>
 
       {modal?.type === "create" && (
         <CreateBookingModal

@@ -1,0 +1,77 @@
+.day {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 36px;
+  height: 36px;
+  margin: auto;
+  padding: 0;
+  place-items: center;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.day:hover {
+  background: var(--color-surface-hover);
+}
+
+.dayNumber {
+  font-size: var(--font-size-sm);
+  font-weight: 550;
+  line-height: 1;
+}
+
+.outsideMonth {
+  color: var(--color-text-muted);
+  opacity: 0.58;
+}
+
+.selected,
+.selected:hover {
+  color: var(--color-brand-contrast);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  box-shadow: 0 3px 8px var(--color-focus-ring);
+}
+
+.today:not(.selected) {
+  border-color: var(--color-brand-border);
+}
+
+.bookingDot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  background: var(--color-brand);
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+}
+
+.selected .bookingDot {
+  background: var(--color-brand-contrast);
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .day {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dayNumber {
+    font-size: var(--font-size-xs);
+  }
+}

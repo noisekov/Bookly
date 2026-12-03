@@ -64,6 +64,12 @@
         "occupancyDescription_many": "Сегодня работают {{count}} сотрудников",
         "occupancyDescription_other": "Сегодня работают {{count}} сотрудника"
       }
+    },
+    "miniCalendar": {
+      "label": "Календарь записей",
+      "previousMonth": "Предыдущий месяц",
+      "nextMonth": "Следующий месяц",
+      "selectDate": "Выбрать {{date}}. Записей: {{count}}"
     }
   },
   "bookingWizard": {

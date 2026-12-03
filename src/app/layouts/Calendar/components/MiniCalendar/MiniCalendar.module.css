@@ -1,0 +1,45 @@
+.calendar {
+  min-width: 0;
+  padding: var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.weekdays,
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+}
+
+.weekdays {
+  margin-bottom: var(--space-2);
+}
+
+.weekday {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  text-align: center;
+  text-overflow: clip;
+  text-transform: capitalize;
+}
+
+.daysGrid {
+  grid-auto-rows: 40px;
+  row-gap: 2px;
+}
+
+@media (max-width: 1200px) {
+  .calendar {
+    padding: var(--space-3);
+  }
+
+  .daysGrid {
+    grid-auto-rows: 38px;
+  }
+}

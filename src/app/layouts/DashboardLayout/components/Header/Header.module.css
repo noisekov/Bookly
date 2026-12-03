@@ -1,11 +1,12 @@
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: var(--z-sticky);
   display: flex;
+  flex: 0 0 var(--topbar-height);
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
+  width: 100%;
   min-width: 0;
   min-height: var(--topbar-height);
   padding: 0 var(--space-8);
@@ -58,6 +59,7 @@
 
 @media (max-width: 520px) {
   .header {
+    flex-basis: 56px;
     min-height: 56px;
   }
 }
