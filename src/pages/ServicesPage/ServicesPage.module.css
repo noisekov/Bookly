@@ -1,0 +1,16 @@
+.page {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.loading,
+.loadError {
+  margin: 0;
+  padding: var(--space-4) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.loadError {
+  color: var(--color-danger);
+}

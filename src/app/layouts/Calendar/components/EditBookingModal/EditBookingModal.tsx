@@ -2,14 +2,15 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
-import type { CalendarBooking, CalendarEmployee } from "../../types";
-import { mockServices } from "../../data/mockServices";
+import type { CalendarBooking, CalendarEmployee, CalendarService } from "../../types";
+import { getServiceName } from "../../../../../shared/utils/getServiceName";
 import styles from "./EditBookingModal.module.css";
 
 interface EditBookingModalProps {
   isOpen: boolean;
   booking: CalendarBooking | null;
   employees: CalendarEmployee[];
+  services: CalendarService[];
   onClose: () => void;
   onCancelBooking: (bookingId: string) => void;
   onReschedule: () => void;
@@ -27,6 +28,7 @@ const EditBookingModal = ({
   isOpen,
   booking,
   employees,
+  services,
   onClose,
   onCancelBooking,
   onReschedule,
@@ -53,12 +55,10 @@ const EditBookingModal = ({
   if (!isOpen || !booking) return null;
 
   const employee = employees.find((item) => item.id === booking.employeeId);
-  const service = mockServices.find((item) => item.id === booking.serviceId)
-    ?? mockServices.find((item) => t(item.nameKey) === booking.serviceName)
-    ?? mockServices.find((item) => item.price === booking.price);
-  const serviceName = service
-    ? t(service.nameKey, { defaultValue: booking.serviceName })
-    : booking.serviceName;
+  const service = services.find((item) => item.id === booking.serviceId)
+    ?? services.find((item) => getServiceName(item, t) === booking.serviceName)
+    ?? services.find((item) => item.price === booking.price);
+  const serviceName = service ? getServiceName(service, t) : booking.serviceName;
   const locale = i18n.resolvedLanguage || "ru";
 
   const modal = (

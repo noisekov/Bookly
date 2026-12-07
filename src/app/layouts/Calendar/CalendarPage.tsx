@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 import type {
@@ -8,6 +9,8 @@ import type {
   CalendarViewMode,
 } from "./types";
 import { mockBookings, mockEmployees } from "./data/mockCalendarData";
+import { useServices } from "../../providers/ServicesProvider";
+import { getServiceName } from "../../../shared/utils/getServiceName";
 import CalendarOverview from "./components/CalendarOverview/CalendarOverview";
 import MiniCalendar from "./components/MiniCalendar/MiniCalendar";
 import CalendarToolbar from "./components/CalendarToolbar/CalendarToolbar";
@@ -29,6 +32,7 @@ type CalendarModalState =
       type: "create";
       slot: CalendarSlotSelection | null;
       initialDate: string;
+      initialServiceId?: string;
       bookingToReschedule?: CalendarBooking;
     }
   | { type: "details"; booking: CalendarBooking }
@@ -36,20 +40,39 @@ type CalendarModalState =
 
 const DEMO_INITIAL_DATE = new Date(2026, 5, 22);
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
 const CalendarPage = ({
   employees = mockEmployees,
   bookings = mockBookings,
   initialDate = DEMO_INITIAL_DATE,
 }: CalendarPageProps) => {
   const { t } = useTranslation();
+  const { services } = useServices();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [date, setDate] = useState(() => new Date(initialDate));
   const [viewMode, setViewMode] = useState<CalendarViewMode>("day");
-  const [calendarBookings, setCalendarBookings] =
-    useState<CalendarBooking[]>(bookings);
+  const [calendarBookings, setCalendarBookings] = useState<CalendarBooking[]>(bookings);
   const [selectedEmployeeIds, setSelectedEmployeeIds] = useState<string[]>(() =>
     employees.map((employee) => employee.id),
   );
   const [modal, setModal] = useState<CalendarModalState>(null);
+
+  useEffect(() => {
+    const routeState = location.state;
+    if (!isRecord(routeState) || routeState.openNewBooking !== true) return;
+
+    setModal({
+      type: "create",
+      slot: null,
+      initialDate: toDateKey(date),
+      initialServiceId: typeof routeState.serviceId === "string" ? routeState.serviceId : undefined,
+    });
+
+    navigate(location.pathname, { replace: true, state: null });
+  }, [date, location.key, location.pathname, location.state, navigate]);
 
   const bookingDates = useMemo(() => {
     const dates = new Map<string, number>();
@@ -67,8 +90,9 @@ const CalendarPage = ({
   const visibleBookings = calendarBookings.filter((booking) =>
     selectedEmployeeIds.includes(booking.employeeId),
   );
-  const bookingToReschedule =
-    modal?.type === "create" ? modal.bookingToReschedule : undefined;
+  const bookingToReschedule = modal?.type === "create"
+    ? modal.bookingToReschedule
+    : undefined;
 
   const handleToggleEmployee = (employeeId: string) => {
     setSelectedEmployeeIds((current) =>
@@ -84,10 +108,6 @@ const CalendarPage = ({
 
   const handleSlotClick = (slot: CalendarSlotSelection) => {
     setModal({ type: "create", slot, initialDate: slot.date });
-  };
-
-  const handleNewBooking = () => {
-    setModal({ type: "create", slot: null, initialDate: toDateKey(date) });
   };
 
   const handleBookingClick = (booking: CalendarBooking) => {
@@ -108,20 +128,18 @@ const CalendarPage = ({
     const bookingsForAvailability = calendarBookings.filter(
       (booking) => booking.id !== ignoredBookingId,
     );
-    const candidates = request.specialist ? [request.specialist] : employees;
+    const candidates = request.specialist
+      ? [request.specialist]
+      : employees;
 
-    return (
-      candidates.find((employee) =>
-        isBookingTimeAvailable({
-          date: request.date,
-          time: request.time,
-          durationMinutes: request.service.durationMinutes,
-          specialistId: employee.id,
-          employees,
-          bookings: bookingsForAvailability,
-        }),
-      ) ?? null
-    );
+    return candidates.find((employee) => isBookingTimeAvailable({
+      date: request.date,
+      time: request.time,
+      durationMinutes: request.service.durationMinutes,
+      specialistId: employee.id,
+      employees,
+      bookings: bookingsForAvailability,
+    })) ?? null;
   };
 
   const handleBookingComplete = (request: BookingRequestData): boolean => {
@@ -135,9 +153,7 @@ const CalendarPage = ({
       endTime: addMinutesToTime(request.time, request.service.durationMinutes),
       clientName: request.name,
       clientPhone: request.phone,
-      serviceName: t(request.service.nameKey, {
-        defaultValue: request.service.id,
-      }),
+      serviceName: getServiceName(request.service, t),
       serviceId: request.service.id,
       employeeId: assignedEmployee.id,
       status: "confirmed",
@@ -153,9 +169,7 @@ const CalendarPage = ({
     bookingId: string,
     request: BookingRequestData,
   ): boolean => {
-    const existingBooking = calendarBookings.find(
-      (booking) => booking.id === bookingId,
-    );
+    const existingBooking = calendarBookings.find((booking) => booking.id === bookingId);
     if (!existingBooking) return false;
 
     const assignedEmployee = getAvailableEmployee(request, bookingId);
@@ -169,15 +183,10 @@ const CalendarPage = ({
           ...booking,
           date: request.date,
           startTime: request.time,
-          endTime: addMinutesToTime(
-            request.time,
-            request.service.durationMinutes,
-          ),
+          endTime: addMinutesToTime(request.time, request.service.durationMinutes),
           clientName: request.name,
           clientPhone: request.phone,
-          serviceName: t(request.service.nameKey, {
-            defaultValue: request.service.id,
-          }),
+          serviceName: getServiceName(request.service, t),
           serviceId: request.service.id,
           employeeId: assignedEmployee.id,
           color: assignedEmployee.color,
@@ -200,7 +209,6 @@ const CalendarPage = ({
         date={date}
         bookings={calendarBookings}
         employees={employees}
-        onCreateBooking={handleNewBooking}
       />
 
       <div className={styles.calendarLayout}>
@@ -251,9 +259,7 @@ const CalendarPage = ({
 
         <aside
           className={styles.widgetColumn}
-          aria-label={t("calendar.widgetsLabel", {
-            defaultValue: "Calendar widgets",
-          })}
+          aria-label={t("calendar.widgetsLabel", { defaultValue: "Calendar widgets" })}
         >
           <MiniCalendar
             key={toDateKey(date)}
@@ -266,14 +272,12 @@ const CalendarPage = ({
 
       {modal?.type === "create" && (
         <CreateBookingModal
-          key={
-            bookingToReschedule
-              ? `reschedule-${bookingToReschedule.id}`
-              : "new-booking"
-          }
+          key={bookingToReschedule ? `reschedule-${bookingToReschedule.id}` : `new-booking-${modal.initialServiceId ?? "default"}` }
           initialSlot={modal.slot}
           initialDate={modal.initialDate}
+          initialServiceId={modal.initialServiceId}
           initialBooking={bookingToReschedule}
+          services={services}
           onClose={handleCloseModal}
           employees={employees}
           bookings={calendarBookings}
@@ -290,6 +294,7 @@ const CalendarPage = ({
           isOpen
           booking={modal.booking}
           employees={employees}
+          services={services}
           onClose={handleCloseModal}
           onCancelBooking={handleCancelBooking}
           onReschedule={() =>

@@ -1,3 +1,5 @@
+import type { Service } from "../../../shared/types/service";
+
 export type CalendarViewMode = "day" | "week";
 export type BookingStatus = "confirmed" | "pending";
 export type BookingColor = "violet" | "orange" | "blue";
@@ -37,9 +39,4 @@ export interface CalendarPageProps {
   initialDate?: Date;
 }
 
-export interface CalendarService {
-  id: string;
-  nameKey: string;
-  durationMinutes: number;
-  price: number;
-}
+export type CalendarService = Service;

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CalendarService } from "../../../../types";
+import { getServiceName } from "../../../../../../../shared/utils/getServiceName";
 import styles from "./BookingSummary.module.css";
 
 interface BookingSummaryProps {
@@ -31,7 +32,7 @@ const BookingSummary = ({ service, date, time }: BookingSummaryProps) => {
       </span>
       <div className={styles.details}>
         <strong className={styles.serviceName}>
-          {t(service.nameKey, { defaultValue: service.id })}
+          {getServiceName(service, t)}
         </strong>
         <span className={styles.meta}>
           {formatDate(date)} · {time} · {formatPrice(service.price, language)}

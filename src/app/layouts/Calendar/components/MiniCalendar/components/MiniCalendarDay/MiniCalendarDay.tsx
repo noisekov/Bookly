@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { formatCalendarDate } from "../../../../utils/calendarDate";
+
+import { formatCalendarDate, toDateKey } from "../../../../utils/calendarDate";
 import type { MiniCalendarDayProps } from "../../types";
+
 import styles from "./MiniCalendarDay.module.css";
 
 const MiniCalendarDay = ({
@@ -19,9 +21,7 @@ const MiniCalendarDay = ({
     !isCurrentMonth && styles.outsideMonth,
     isSelected && styles.selected,
     isToday && styles.today,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  ].filter(Boolean).join(" ");
 
   return (
     <button
@@ -36,9 +36,7 @@ const MiniCalendarDay = ({
       onClick={() => onSelect(date)}
     >
       <span className={styles.dayNumber}>{date.getDate()}</span>
-      {bookingCount > 0 && (
-        <span className={styles.bookingDot} aria-hidden="true" />
-      )}
+      {bookingCount > 0 && <span className={styles.bookingDot} aria-hidden="true" />}
     </button>
   );
 };

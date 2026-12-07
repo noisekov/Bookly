@@ -1,15 +1,33 @@
 import { useTranslation } from "react-i18next";
-import styles from "./HomePage.module.css";
+import { Outlet, useLocation } from "react-router";
+
+import { ServicesProvider } from "../../app/providers/ServicesProvider";
 import Sidebar from "../../app/layouts/DashboardLayout/components/Sidebar/Sidebar";
 import Header from "../../app/layouts/DashboardLayout/components/Header";
-import CalendarWidget from "../../app/layouts/Calendar";
+import PageHeading from "../../app/layouts/DashboardLayout/components/PageHeading/PageHeading";
+import styles from "./HomePage.module.css";
 
-const HomePage = () => {
+const DashboardLayout = () => {
   const { t } = useTranslation();
+  const location = useLocation();
+  const isServicesPage = location.pathname.startsWith("/dashboard/services");
+
+  const pageTitle = isServicesPage
+    ? t("servicesPage.title")
+    : t("calendar.title");
+
+  const pageEyebrow = isServicesPage
+    ? t("servicesPage.eyebrow")
+    : t("calendar.overview.eyebrow");
+
+  const pageSubtitle = isServicesPage
+    ? t("servicesPage.subtitle")
+    : t("calendar.overview.subtitle");
 
   return (
     <div className={styles.container}>
       <Sidebar />
+
       <div className={styles["main-wrapper"]}>
         <Header
           breadcrumbs={[
@@ -18,7 +36,7 @@ const HomePage = () => {
               to: "/dashboard",
             },
             {
-              label: t("calendar.title"),
+              label: pageTitle,
             },
           ]}
           user={{
@@ -33,12 +51,25 @@ const HomePage = () => {
             alert("Открыть меню пользователя");
           }}
         />
+
         <main className={styles.content}>
-          <CalendarWidget />
+          <PageHeading
+            eyebrow={pageEyebrow}
+            title={pageTitle}
+            subtitle={pageSubtitle}
+            showAccentDot={!isServicesPage}
+          />
+          <Outlet />
         </main>
       </div>
     </div>
   );
 };
+
+const HomePage = () => (
+  <ServicesProvider>
+    <DashboardLayout />
+  </ServicesProvider>
+);
 
 export default HomePage;

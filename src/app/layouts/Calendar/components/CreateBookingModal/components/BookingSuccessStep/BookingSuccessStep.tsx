@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CalendarService } from "../../../../types";
+import { getServiceName } from "../../../../../../../shared/utils/getServiceName";
 import styles from "./BookingSuccessStep.module.css";
 
 interface BookingSuccessStepProps {
@@ -56,7 +57,7 @@ const BookingSuccessStep = ({
 
       <div className={styles.summary}>
         <strong className={styles.serviceName}>
-          {service ? t(service.nameKey, { defaultValue: service.id }) : "—"}
+          {service ? getServiceName(service, t) : "—"}
         </strong>
         <p className={styles.dateTime}>
           {formatVisitDate(date)} · {time}

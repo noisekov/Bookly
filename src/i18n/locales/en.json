@@ -139,5 +139,23 @@
     "durationLabel": "{{duration}} minutes",
     "done": "Great, thank you",
     "selectedSpecialist": "Selected specialist: {{name}}"
+  },
+  "servicesPage": {
+    "eyebrow": "Your business under control",
+    "title": "Services",
+    "subtitle": "Less busywork. More time for your clients.",
+    "catalogTitle": "Service catalog",
+    "add": "Add",
+    "bookClient": "Book a client",
+    "minutes": "min",
+    "modalEyebrow": "Grow your business",
+    "modalTitle": "New service",
+    "nameLabel": "Service name",
+    "priceLabel": "Price, ₽",
+    "durationLabel": "Duration, min",
+    "empty": "There are no services yet. Add the first service to your catalog.",
+    "loading": "Loading services…",
+    "loadError": "Could not load services. Refresh the page and try again.",
+    "saveError": "Could not save the service. Please try again."
   }
 }

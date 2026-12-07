@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CalendarService } from "../../../../types";
+import { getServiceName } from "../../../../../../../shared/utils/getServiceName";
 import styles from "./ServiceOption.module.css";
 
 interface ServiceOptionProps {
@@ -24,7 +25,7 @@ const ServiceOption = ({ service, isSelected, onSelect }: ServiceOptionProps) =>
       onClick={onSelect}
     >
       <span className={styles.details}>
-        <span className={styles.name}>{t(service.nameKey)}</span>
+        <span className={styles.name}>{getServiceName(service, t)}</span>
         <span className={styles.duration}>
           {service.durationMinutes} {t("bookingWizard.minutesShort")}
         </span>

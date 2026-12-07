@@ -1,10 +1,13 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 import type { CalendarBooking, CalendarEmployee } from "../../types";
-import { CALENDAR_END_HOUR, CALENDAR_START_HOUR, timeToMinutes, toDateKey } from "../../utils/calendarDate";
-import CalendarHeading from "./components/CalendarHeading/CalendarHeading";
-import BookingPageButton from "./components/BookingPageButton/BookingPageButton";
-import NewBookingButton from "./components/NewBookingButton/NewBookingButton";
+import {
+  CALENDAR_END_HOUR,
+  CALENDAR_START_HOUR,
+  timeToMinutes,
+  toDateKey,
+} from "../../utils/calendarDate";
 import CalendarStats from "./components/CalendarStats/CalendarStats";
 import type { CalendarOverviewStats } from "./types";
 
@@ -14,15 +17,10 @@ interface CalendarOverviewProps {
   date: Date;
   bookings: CalendarBooking[];
   employees: CalendarEmployee[];
-  onCreateBooking: () => void;
 }
 
-const CalendarOverview = ({
-  date,
-  bookings,
-  employees,
-  onCreateBooking,
-}: CalendarOverviewProps) => {
+const CalendarOverview = ({ date, bookings, employees }: CalendarOverviewProps) => {
+  const { t } = useTranslation();
   const dateKey = toDateKey(date);
 
   const stats = useMemo<CalendarOverviewStats>(() => {
@@ -54,18 +52,9 @@ const CalendarOverview = ({
   }, [bookings, dateKey, employees.length]);
 
   return (
-    <section className={styles.overview} aria-labelledby="calendar-overview-title">
-      <div className={styles.headingRow}>
-        <CalendarHeading />
-
-        <div className={styles.actions}>
-          <BookingPageButton />
-          <NewBookingButton onClick={onCreateBooking} />
-        </div>
-      </div>
-
+    <div className={styles.overview}>
       <CalendarStats stats={stats} />
-    </section>
+    </div>
   );
 };
 

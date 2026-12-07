@@ -8,7 +8,8 @@ import type {
   CalendarService,
   CalendarSlotSelection,
 } from "../../types";
-import { mockServices } from "../../data/mockServices";
+import { mockServices } from "../../../../../shared/data/mockServices";
+import { getServiceName } from "../../../../../shared/utils/getServiceName";
 import {
   getLocalDateKey,
   isBookingTimeAvailable,
@@ -36,6 +37,7 @@ export interface BookingRequestData {
 interface CreateBookingModalProps {
   initialSlot: CalendarSlotSelection | null;
   initialDate?: string;
+  initialServiceId?: string;
   initialBooking?: CalendarBooking;
   onClose: () => void;
   employees: CalendarEmployee[];
@@ -66,6 +68,7 @@ const getInitialSpecialistId = (
 const CreateBookingModal = ({
   initialSlot,
   initialDate = getLocalDateKey(new Date()),
+  initialServiceId,
   initialBooking,
   onClose,
   employees,
@@ -77,10 +80,14 @@ const CreateBookingModal = ({
   const { t } = useTranslation();
   const [activeStep, setActiveStep] = useState<BookingStep>(initialBooking ? 3 : 1);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(() => {
-    if (!initialBooking) return services[0]?.id ?? null;
+    if (!initialBooking) {
+      return services.find((service) => service.id === initialServiceId)?.id
+        ?? services[0]?.id
+        ?? null;
+    }
 
     return services.find((service) => service.id === initialBooking.serviceId)?.id
-      ?? services.find((service) => t(service.nameKey) === initialBooking.serviceName)?.id
+      ?? services.find((service) => getServiceName(service, t) === initialBooking.serviceName)?.id
       ?? services.find((service) => service.price === initialBooking.price)?.id
       ?? services[0]?.id
       ?? null;
