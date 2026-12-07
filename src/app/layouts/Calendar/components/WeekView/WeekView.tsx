@@ -1,10 +1,11 @@
-import type { MouseEvent as ReactMouseEvent } from "react";
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import type { CalendarBooking, CalendarSlotSelection } from "../../types";
 import {
-  CALENDAR_END_HOUR,
+  CALENDAR_SLOT_COUNT,
   CALENDAR_SLOT_MINUTES,
-  CALENDAR_START_HOUR,
+  CALENDAR_START_MINUTES,
+  CALENDAR_WEEK_SLOT_HEIGHT,
   formatWeekday,
   getWeekDates,
   toDateKey,
@@ -22,12 +23,11 @@ interface WeekViewProps {
 const getTimeFromPosition = (event: ReactMouseEvent<HTMLButtonElement>) => {
   const bounds = event.currentTarget.getBoundingClientRect();
   const relativeY = Math.max(0, Math.min(event.clientY - bounds.top, bounds.height));
-  const totalMinutes = (CALENDAR_END_HOUR - CALENDAR_START_HOUR) * 60;
   const slotIndex = Math.min(
-    totalMinutes / CALENDAR_SLOT_MINUTES - 1,
-    Math.floor((relativeY / bounds.height) * (totalMinutes / CALENDAR_SLOT_MINUTES)),
+    CALENDAR_SLOT_COUNT - 1,
+    Math.floor((relativeY / bounds.height) * CALENDAR_SLOT_COUNT),
   );
-  const minutes = CALENDAR_START_HOUR * 60 + slotIndex * CALENDAR_SLOT_MINUTES;
+  const minutes = CALENDAR_START_MINUTES + slotIndex * CALENDAR_SLOT_MINUTES;
   const hours = Math.floor(minutes / 60).toString().padStart(2, "0");
   const remainder = (minutes % 60).toString().padStart(2, "0");
 
@@ -48,7 +48,13 @@ const WeekView = ({ date, bookings, onSlotClick, onBookingClick }: WeekViewProps
 
   return (
     <div className={styles.scrollArea}>
-      <div className={styles.grid}>
+      <div
+        className={styles.grid}
+        style={{
+          "--slot-count": CALENDAR_SLOT_COUNT,
+          "--week-slot-height": `${CALENDAR_WEEK_SLOT_HEIGHT}px`,
+        } as CSSProperties}
+      >
         {dates.map((day) => (
           <div className={styles.day} key={toDateKey(day)}>
             <div className={styles.dayHeader}>

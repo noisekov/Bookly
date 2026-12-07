@@ -1,8 +1,9 @@
 import type { CalendarBooking, CalendarEmployee } from "../types";
-
-const OPENING_TIME_MINUTES = 9 * 60;
-const CLOSING_TIME_MINUTES = 18 * 60 + 30;
-const SLOT_INTERVAL_MINUTES = 30;
+import {
+  CALENDAR_END_MINUTES,
+  CALENDAR_SLOT_MINUTES,
+  CALENDAR_START_MINUTES,
+} from "./calendarDate";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -10,9 +11,9 @@ export const getBookingTimeSlots = (): string[] => {
   const slots: string[] = [];
 
   for (
-    let minutes = OPENING_TIME_MINUTES;
-    minutes <= CLOSING_TIME_MINUTES;
-    minutes += SLOT_INTERVAL_MINUTES
+    let minutes = CALENDAR_START_MINUTES;
+    minutes < CALENDAR_END_MINUTES;
+    minutes += CALENDAR_SLOT_MINUTES
   ) {
     slots.push(`${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
   }
@@ -58,8 +59,8 @@ export const isBookingTimeAvailable = ({
   const slotEnd = slotStart + durationMinutes;
 
   if (
-    slotStart < OPENING_TIME_MINUTES
-    || slotEnd > CLOSING_TIME_MINUTES
+    slotStart < CALENDAR_START_MINUTES
+    || slotEnd > CALENDAR_END_MINUTES
     || durationMinutes <= 0
   ) {
     return false;

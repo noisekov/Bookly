@@ -1,7 +1,12 @@
-export const CALENDAR_START_HOUR = 9;
-export const CALENDAR_END_HOUR = 18;
+export const CALENDAR_START_MINUTES = 9 * 60;
+export const CALENDAR_END_MINUTES = 18 * 60 + 30;
 export const CALENDAR_SLOT_MINUTES = 30;
+export const CALENDAR_SLOT_COUNT =
+  (CALENDAR_END_MINUTES - CALENDAR_START_MINUTES) / CALENDAR_SLOT_MINUTES;
 export const CALENDAR_SLOT_HEIGHT = 42;
+export const CALENDAR_WEEK_SLOT_HEIGHT = 60;
+export const CALENDAR_WORKING_MINUTES =
+  CALENDAR_END_MINUTES - CALENDAR_START_MINUTES;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -32,8 +37,8 @@ export const getTimeSlots = (): string[] => {
   const slots: string[] = [];
 
   for (
-    let minutes = CALENDAR_START_HOUR * 60;
-    minutes < CALENDAR_END_HOUR * 60;
+    let minutes = CALENDAR_START_MINUTES;
+    minutes < CALENDAR_END_MINUTES;
     minutes += CALENDAR_SLOT_MINUTES
   ) {
     slots.push(`${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
@@ -50,7 +55,7 @@ export const timeToMinutes = (time: string): number => {
 export const getBookingPosition = (startTime: string, endTime: string) => {
   const start = timeToMinutes(startTime);
   const end = timeToMinutes(endTime);
-  const startOfDay = CALENDAR_START_HOUR * 60;
+  const startOfDay = CALENDAR_START_MINUTES;
   const slotHeight = CALENDAR_SLOT_HEIGHT / CALENDAR_SLOT_MINUTES;
 
   return {
@@ -75,14 +80,18 @@ export const formatWeekRange = (date: Date, locale: string): string => {
 
   if (locale.startsWith("ru")) {
     if (sameMonth) {
-      const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(start);
+      const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(
+        start,
+      );
       return `${start.getDate()}–${end.getDate()} ${month} ${end.getFullYear()} г.`;
     }
     return `${formatCalendarDate(start, locale)} – ${formatCalendarDate(end, locale)}`;
   }
 
   if (sameMonth && sameYear) {
-    const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(start);
+    const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(
+      start,
+    );
     return `${start.getDate()}–${end.getDate()} ${month} ${end.getFullYear()}`;
   }
 

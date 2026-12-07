@@ -102,7 +102,7 @@
 
 .timeColumn {
   display: grid;
-  grid-template-rows: repeat(18, var(--slot-height));
+  grid-template-rows: repeat(var(--slot-count), var(--slot-height));
   background: var(--color-surface);
 }
 
@@ -117,13 +117,13 @@
 .employeeColumn {
   position: relative;
   min-width: 0;
-  height: calc(18 * var(--slot-height));
+  height: calc(var(--slot-count) * var(--slot-height));
   border-left: 1px solid var(--color-border);
 }
 
 .slots {
   display: grid;
-  grid-template-rows: repeat(18, var(--slot-height));
+  grid-template-rows: repeat(var(--slot-count), var(--slot-height));
   height: 100%;
 }
 

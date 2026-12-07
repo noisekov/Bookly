@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { CalendarBooking, CalendarEmployee } from "../../types";
 import {
-  CALENDAR_END_HOUR,
-  CALENDAR_START_HOUR,
+  CALENDAR_WORKING_MINUTES,
   timeToMinutes,
   toDateKey,
 } from "../../utils/calendarDate";
@@ -32,7 +31,7 @@ const CalendarOverview = ({ date, bookings, employees }: CalendarOverviewProps) 
       ),
       0,
     );
-    const workingMinutesPerEmployee = (CALENDAR_END_HOUR - CALENDAR_START_HOUR) * 60;
+    const workingMinutesPerEmployee = CALENDAR_WORKING_MINUTES;
     const availableMinutes = employees.length * workingMinutesPerEmployee;
     const uniqueClients = new Set(
       dayBookings.map((booking) =>

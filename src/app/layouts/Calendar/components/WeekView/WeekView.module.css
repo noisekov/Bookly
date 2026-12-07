@@ -51,14 +51,14 @@
 
 .dayBody {
   position: relative;
-  height: 1140px;
+  height: calc(var(--slot-count) * var(--week-slot-height));
   overflow: hidden;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0,
-    transparent 62px,
-    var(--color-border) 62px,
-    var(--color-border) 63px
+    transparent calc(var(--week-slot-height) - 1px),
+    var(--color-border) calc(var(--week-slot-height) - 1px),
+    var(--color-border) var(--week-slot-height)
   );
 }
 
@@ -108,10 +108,6 @@
 
   .dayHeader strong {
     font-size: 13px;
-  }
-
-  .dayBody {
-    height: 1140px;
   }
 
   .bookingList {

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import type { CalendarBooking, CalendarEmployee, CalendarSlotSelection } from "../../types";
 import {
+  CALENDAR_SLOT_COUNT,
   CALENDAR_SLOT_HEIGHT,
   getBookingPosition,
   getTimeSlots,
@@ -35,6 +36,7 @@ const DayView = ({ date, employees, bookings, onSlotClick, onBookingClick }: Day
           style={{
             "--column-count": employees.length,
             "--slot-height": `${CALENDAR_SLOT_HEIGHT}px`,
+            "--slot-count": CALENDAR_SLOT_COUNT,
           } as CSSProperties}
         >
           <div className={styles.corner}>{t("calendar.time", { defaultValue: "Time" })}</div>
