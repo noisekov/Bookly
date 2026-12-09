@@ -3,7 +3,6 @@
     "workspace": "Workspace",
     "workspaceNavigation": "Workspace navigation",
     "workspaceSection": "Workspace",
-    "overview": "Overview",
     "calendar": "Calendar",
     "bookings": "Bookings",
     "clients": "Clients",
@@ -157,5 +156,21 @@
     "loading": "Loading services…",
     "loadError": "Could not load services. Refresh the page and try again.",
     "saveError": "Could not save the service. Please try again."
+  },
+  "teamPage": {
+    "eyebrow": "YOUR BUSINESS UNDER CONTROL",
+    "title": "Team",
+    "subtitle": "Less busywork. More time for your clients.",
+    "catalogTitle": "Your team",
+    "add": "Add",
+    "acceptsBookings": "Accepting bookings",
+    "nameLabel": "Full name",
+    "roleLabel": "Specialization",
+    "modalEyebrow": "Grow your business",
+    "modalTitle": "New team member",
+    "empty": "There are no team members yet. Add the first person to your team.",
+    "loading": "Loading team members…",
+    "loadError": "Could not load team members. Refresh the page and try again.",
+    "saveError": "Could not add the team member. Please try again."
   }
 }

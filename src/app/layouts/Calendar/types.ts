@@ -1,16 +1,10 @@
+import type { Employee, EmployeeColor } from "../../../shared/types/employee";
 import type { Service } from "../../../shared/types/service";
 
 export type CalendarViewMode = "day" | "week";
 export type BookingStatus = "confirmed" | "pending";
-export type BookingColor = "violet" | "orange" | "blue";
-
-export interface CalendarEmployee {
-  id: string;
-  name: string;
-  role: string;
-  initials: string;
-  color: BookingColor;
-}
+export type BookingColor = EmployeeColor;
+export type CalendarEmployee = Employee;
 
 export interface CalendarBooking {
   id: string;

@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import LoginPage from "../../pages/LoginPage/LoginPage";
 import HomePage from "../../pages/HomePage/HomePage";
 import ServicesPage from "../../pages/ServicesPage/ServicesPage";
+import EmployeesPage from "../../pages/EmployeesPage/EmployeesPage";
 import CalendarWidget from "../layouts/Calendar";
 
 export const router = createBrowserRouter([
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
       {
         path: "services",
         Component: ServicesPage,
+      },
+      {
+        path: "team",
+        Component: EmployeesPage,
       },
     ],
   },

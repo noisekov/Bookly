@@ -1,13 +1,17 @@
+import { useEmployees } from "../../providers/EmployeesProvider";
 import CalendarPage from "./CalendarPage";
 import type { CalendarPageProps } from "./types";
 
-/**
- * Public entry point for the calendar widget.
- * Keeps the existing CalendarWidget import while delegating all calendar
- * interactions and booking-modal state to CalendarPage.
- */
+/** Calendar and team management share one employee data source. */
 const CalendarWidget = (props: CalendarPageProps) => {
-  return <CalendarPage {...props} />;
+  const { employees, isLoading } = useEmployees();
+
+  return (
+    <CalendarPage
+      {...props}
+      employees={props.employees ?? (isLoading ? undefined : employees)}
+    />
+  );
 };
 
 export default CalendarWidget;

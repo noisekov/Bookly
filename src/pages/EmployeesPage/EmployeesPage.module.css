@@ -1,0 +1,11 @@
+.page {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.message {
+  margin: 0;
+  padding: var(--space-4) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

@@ -13,7 +13,6 @@ const SidebarNav = ({ bookingsCount }: SidebarNavProps) => {
     <nav className={styles.nav} aria-label={t("sidebar.workspaceNavigation")}>
       <div className={styles.group}>
         <p className={styles.heading}>{t("sidebar.workspaceSection")}</p>
-        <SidebarNavItem to="/dashboard" end icon="grid" label={t("sidebar.overview")} />
         <SidebarNavItem to="/dashboard/calendar" icon="calendar" label={t("sidebar.calendar")} />
         <SidebarNavItem
           to="/dashboard/bookings"

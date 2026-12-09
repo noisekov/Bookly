@@ -5,8 +5,7 @@ export const CALENDAR_SLOT_COUNT =
   (CALENDAR_END_MINUTES - CALENDAR_START_MINUTES) / CALENDAR_SLOT_MINUTES;
 export const CALENDAR_SLOT_HEIGHT = 42;
 export const CALENDAR_WEEK_SLOT_HEIGHT = 60;
-export const CALENDAR_WORKING_MINUTES =
-  CALENDAR_END_MINUTES - CALENDAR_START_MINUTES;
+export const CALENDAR_WORKING_MINUTES = CALENDAR_END_MINUTES - CALENDAR_START_MINUTES;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -80,18 +79,14 @@ export const formatWeekRange = (date: Date, locale: string): string => {
 
   if (locale.startsWith("ru")) {
     if (sameMonth) {
-      const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(
-        start,
-      );
+      const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(start);
       return `${start.getDate()}–${end.getDate()} ${month} ${end.getFullYear()} г.`;
     }
     return `${formatCalendarDate(start, locale)} – ${formatCalendarDate(end, locale)}`;
   }
 
   if (sameMonth && sameYear) {
-    const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(
-      start,
-    );
+    const month = new Intl.DateTimeFormat(locale, { month: "long" }).format(start);
     return `${start.getDate()}–${end.getDate()} ${month} ${end.getFullYear()}`;
   }
 

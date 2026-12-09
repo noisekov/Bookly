@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router";
 
 import { ServicesProvider } from "../../app/providers/ServicesProvider";
+import { EmployeesProvider } from "../../app/providers/EmployeesProvider";
 import Sidebar from "../../app/layouts/DashboardLayout/components/Sidebar/Sidebar";
 import Header from "../../app/layouts/DashboardLayout/components/Header";
 import PageHeading from "../../app/layouts/DashboardLayout/components/PageHeading/PageHeading";
@@ -11,18 +12,25 @@ const DashboardLayout = () => {
   const { t } = useTranslation();
   const location = useLocation();
   const isServicesPage = location.pathname.startsWith("/dashboard/services");
+  const isTeamPage = location.pathname.startsWith("/dashboard/team");
 
   const pageTitle = isServicesPage
     ? t("servicesPage.title")
-    : t("calendar.title");
+    : isTeamPage
+      ? t("teamPage.title")
+      : t("calendar.title");
 
   const pageEyebrow = isServicesPage
     ? t("servicesPage.eyebrow")
-    : t("calendar.overview.eyebrow");
+    : isTeamPage
+      ? t("teamPage.eyebrow")
+      : t("calendar.overview.eyebrow");
 
   const pageSubtitle = isServicesPage
     ? t("servicesPage.subtitle")
-    : t("calendar.overview.subtitle");
+    : isTeamPage
+      ? t("teamPage.subtitle")
+      : t("calendar.overview.subtitle");
 
   return (
     <div className={styles.container}>
@@ -57,7 +65,7 @@ const DashboardLayout = () => {
             eyebrow={pageEyebrow}
             title={pageTitle}
             subtitle={pageSubtitle}
-            showAccentDot={!isServicesPage}
+            showAccentDot={!isServicesPage && !isTeamPage}
           />
           <Outlet />
         </main>
@@ -68,7 +76,9 @@ const DashboardLayout = () => {
 
 const HomePage = () => (
   <ServicesProvider>
-    <DashboardLayout />
+    <EmployeesProvider>
+      <DashboardLayout />
+    </EmployeesProvider>
   </ServicesProvider>
 );
 

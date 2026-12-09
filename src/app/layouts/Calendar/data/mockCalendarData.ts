@@ -1,28 +1,6 @@
-import type { CalendarBooking, CalendarEmployee } from "../types";
+import type { CalendarBooking } from "../types";
 
-export const mockEmployees: CalendarEmployee[] = [
-  {
-    id: "anna",
-    name: "Анна Смирнова",
-    role: "Стилист",
-    initials: "АС",
-    color: "violet",
-  },
-  {
-    id: "maria",
-    name: "Мария Иванова",
-    role: "Мастер маникюра",
-    initials: "МИ",
-    color: "orange",
-  },
-  {
-    id: "alexey",
-    name: "Алексей Козлов",
-    role: "Барбер",
-    initials: "АК",
-    color: "blue",
-  },
-];
+export { mockEmployees } from "../../../../shared/data/mockEmployees";
 
 // Demo data for the same sample week shown in the design references.
 export const mockBookings: CalendarBooking[] = [

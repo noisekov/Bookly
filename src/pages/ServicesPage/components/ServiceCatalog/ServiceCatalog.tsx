@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { Service } from "../../../../shared/types/service";
 import ServiceCard from "../ServiceCard/ServiceCard";
+import AddButton from "../../../../shared/ui/AddButton/AddButton";
 import styles from "./ServiceCatalog.module.css";
 
 interface ServiceCatalogProps {
@@ -18,12 +19,7 @@ const ServiceCatalog = ({ services, onAdd, onBook }: ServiceCatalogProps) => {
         <h2 className={styles.title} id="service-catalog-title">
           {t("servicesPage.catalogTitle")}
         </h2>
-        <button className={styles.addButton} type="button" onClick={onAdd}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          <span>{t("servicesPage.add")}</span>
-        </button>
+        <AddButton onClick={onAdd}>{t("servicesPage.add")}</AddButton>
       </div>
 
       {services.length > 0 ? (
